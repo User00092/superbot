@@ -1,7 +1,5 @@
-
 #!/usr/bin/env bash
-
-set -Eeuo pipefail
+set -euo pipefail
 
 if [[ -z "${AUTH_PASSWORD:-}" ]]; then
     echo "ERROR: AUTH_PASSWORD must be configured."
