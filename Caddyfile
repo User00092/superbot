@@ -1,0 +1,20 @@
+
+{
+    admin off
+    auto_https off
+}
+
+:8080 {
+    @screen path_regexp screen ^/screen/(690[1-3])/
+
+    handle @screen {
+        uri strip_prefix /screen/{re.screen.1}
+        reverse_proxy 127.0.0.1:{re.screen.1}
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:3000 {
+            flush_interval -1
+        }
+    }
+}
